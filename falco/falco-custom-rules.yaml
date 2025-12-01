@@ -1,0 +1,11 @@
+# falco-custom-rules.yaml
+# This rule detects creation of a shell in any pod (more strict than default)
+
+- rule: Suspicious Shell Execution
+  desc: Detect a shell being spawned inside a container (bash/sh)
+  condition: evt.type=execve and (proc.name="bash" or proc.name="sh")
+  output: >
+    Suspicious shell spawned inside container (custom rule) |
+    user=%user.name process=%proc.name container=%container.id cmdline=%proc.cmdline
+  priority: WARNING
+  tags: [shell, custom]

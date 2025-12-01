@@ -1,0 +1,19 @@
+# Dockerfile.responder
+FROM python:3.11-slim
+
+# Set workdir inside the container
+WORKDIR /app
+
+# Copy requirements and install dependencies
+COPY responder/requirements.txt /app/requirements.txt
+RUN pip install --no-cache-dir -r /app/requirements.txt
+
+# Copy the responder application code
+COPY responder /app/responder
+
+# Expose port 8080 for the FastAPI app
+EXPOSE 8080
+
+# Run the FastAPI app with uvicorn
+WORKDIR /app/responder
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "8080"]
